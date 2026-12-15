@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8ee">
+  <title>再来一笼 · 广式早茶</title>
+  <link id="shop-icon" rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=reward-1">
+  <script defer src="three.min.js"></script>
+  <script defer src="table.js?v=paper-20261215"></script>
+  <script defer src="dishes_data.js?v=menu22-1"></script>
+  <script defer src="models.js?v=order-pacing-1"></script><script defer src="surface.js"></script>
+  <script defer src="packing.js?v=order-pacing-1"></script><script defer src="kitchen.js?v=order-pacing-2"></script><script defer src="steamer-3d.js?v=market-1"></script>
+  <script defer src="logic.js?v=order-pacing-1"></script>
+</head>
+<body>
+  <div class="tabletop" aria-hidden="true"><canvas id="cloth"></canvas></div>
+  <section id="home" aria-label="茶楼首页">
+    <canvas id="facade" aria-hidden="true"></canvas>
+    <div class="home-tools"><div class="wordmark">廣 式 早 茶</div><button id="daily">每日补给</button><span class="purse"><i class="coin"></i><b id="balance"></b></span><button id="home-collection">图鉴</button><button id="rules">玩法</button></div>
+    <div class="heading"><h1 class="sign" id="sign">再来一笼</h1><span class="stamp">早<br>茶</span><div class="roman">Dim sum</div></div>
+    <div class="tables">
+      <button id="play"><strong>开始营业</strong><span aria-hidden="true">⟶</span></button>
+    </div>
+    <p id="gift"></p>
+  </section>
+  <section id="journey" aria-label="关卡地图与点心图鉴" hidden>
+    <div class="journey-shell">
+      <nav class="journey-nav" aria-label="经营进度">
+        <button id="map-home">← 回茶楼</button>
+        <div><button id="map-tab" aria-pressed="true">关卡地图</button>
+        <button id="collection-tab" aria-pressed="false">点心图鉴</button></div>
+      </nav>
+      <section id="map-panel" aria-labelledby="map-title">
+        <h2 id="map-title">早茶开档</h2>
+        <p>通关解锁下一桌，也解锁一道点心。</p>
+        <div class="route">
+          <svg class="route-line wide" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 120 286 C 220 286 222 134 340 134 S 460 302 570 302 S 670 147 800 147 Q 925 147 970 62"/>
+          </svg>
+          <svg class="route-line tall" viewBox="0 0 360 620" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 100 82 C 200 82 266 112 266 204 S 100 253 100 329 S 270 385 266 454 Q 267 516 196 562"/>
+          </svg>
+          <div id="map-nodes"></div>
+          <div class="future-stop" aria-label="后续关卡敬请期待">
+            <span class="tea-steam" aria-hidden="true"></span>
+            <svg class="future-pot" viewBox="0 0 92 65" aria-hidden="true">
+              <path d="M66 28 Q89 16 87 35 Q85 49 71 47" fill="none" stroke="#567b74" stroke-width="5"/>
+              <path d="M27 35 Q12 32 5 20 Q7 44 27 49Z" fill="#71948a"/>
+              <path d="M23 34 Q22 25 34 22 H60 Q75 24 74 42 Q72 59 50 60 Q24 58 23 43Z" fill="#71948a"/>
+              <path d="M25 42 Q50 53 73 42 Q72 58 50 60 Q26 58 25 42Z" fill="#567b74"/>
+              <path d="M33 20 Q45 10 63 19 L64 23 H32Z" fill="#567b74"/>
+              <ellipse cx="48" cy="12" rx="5" ry="3" fill="#567b74"/>
+            </svg>
+            <span>敬请期待</span>
+          </div>
+        </div>
+      </section>
+      <section id="collection-panel" aria-labelledby="collection-title" hidden>
+        <h2 id="collection-title">点心图鉴 <small id="collection-count"></small></h2>
+        <p>通关收录新点心，从下一关开始加入蒸笼。</p>
+        <div id="collection-cards"></div>
+      </section>
+    </div>
+  </section>
+  <main class="game" hidden>
+    <header>
+      <button id="back">← 关卡地图</button>
+      <div class="tools">
+        <span class="purse"><i class="coin"></i><b id="cash"></b></span>
+        <button id="sound" aria-label="声音"><i class="speaker"></i></button>
+        <button id="help" aria-label="玩法">?</button>
+        <button id="pause" aria-label="暂停"><i class="pause-icon"></i></button>
+      </div>
+    </header>
+    <section id="dishes" aria-label="早茶客单"></section>
+    <div class="side"><div class="side-brand">再来一笼 <i>茶</i></div><strong id="stage-name"></strong><span id="table-num"></span><span id="cleared"></span><progress id="progress" max="100"></progress><span id="clock"></span><span id="combo"></span>
+      <div id="comparison" hidden><small>虾饺模型</small>
+        <button id="new-dumpling">Blender 版</button><button id="old-dumpling">原版</button>
+        <button id="reset-sample">重置同盘</button>
+      </div></div>
+    <section class="station" aria-label="大蒸笼">
+      <div id="basket" role="group" tabindex="0" aria-label="方向键选择点心，回车夹取" aria-describedby="focus-note">
+        <span id="focus-note" class="sr-only" aria-live="polite"></span><span id="food-label" hidden></span>
+      </div>
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+    <aside><div id="reserve"></div><div id="powers"></div></aside>
+    <div class="bottom">
+      <section class="safety"><b>容错碟</b><ol id="plates" aria-label="三只容错碟"></ol></section>
+      <section class="service" aria-label="备餐区">
+        <ol id="tray" aria-label="两只蒸笼，各三格"></ol>
+        <span class="sr-only" id="tray-count"></span>
+      </section>
+      <p id="hint" role="status"></p>
+      <span class="sr-only" id="stock"></span>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <button id="dismiss" aria-label="关闭">×</button>
+    <small id="dialog-kicker"></small><h2 id="dialog-title"></h2>
+    <div id="dialog-body"></div>
+    <div id="dialog-actions"></div>
+  </dialog>
+  <noscript>请开启 JavaScript 后开档。</noscript>
+</body></html>
