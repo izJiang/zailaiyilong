@@ -6,19 +6,20 @@
   <meta name="theme-color" content="#fbf8ee">
   <title>再来一笼 · 广式早茶</title>
   <link id="shop-icon" rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=reward-1">
+  <link rel="stylesheet" href="style.css?v=score-1">
   <script defer src="three.min.js"></script>
   <script defer src="table.js?v=paper-20261215"></script>
   <script defer src="dishes_data.js?v=menu22-1"></script>
   <script defer src="models.js?v=order-pacing-1"></script><script defer src="surface.js"></script>
   <script defer src="packing.js?v=order-pacing-1"></script><script defer src="kitchen.js?v=order-pacing-2"></script><script defer src="steamer-3d.js?v=market-1"></script>
-  <script defer src="logic.js?v=order-pacing-1"></script>
+  <script defer src="i18n.js?v=2"></script>
+  <script defer src="logic.js?v=score-1"></script>
 </head>
 <body>
   <div class="tabletop" aria-hidden="true"><canvas id="cloth"></canvas></div>
   <section id="home" aria-label="茶楼首页">
     <canvas id="facade" aria-hidden="true"></canvas>
-    <div class="home-tools"><div class="wordmark">廣 式 早 茶</div><button id="daily">每日补给</button><span class="purse"><i class="coin"></i><b id="balance"></b></span><button id="home-collection">图鉴</button><button id="rules">玩法</button></div>
+    <div class="home-tools"><div class="wordmark">廣 式 早 茶</div><button id="daily">每日补给</button><span class="purse"><i class="coin"></i><b id="balance"></b></span><button id="home-collection">图鉴</button><button id="rules">玩法</button><button type="button" class="language-toggle" aria-label="Switch to English">EN</button></div>
     <div class="heading"><h1 class="sign" id="sign">再来一笼</h1><span class="stamp">早<br>茶</span><div class="roman">Dim sum</div></div>
     <div class="tables">
       <button id="play"><strong>开始营业</strong><span aria-hidden="true">⟶</span></button>
@@ -30,7 +31,7 @@
       <nav class="journey-nav" aria-label="经营进度">
         <button id="map-home">← 回茶楼</button>
         <div><button id="map-tab" aria-pressed="true">关卡地图</button>
-        <button id="collection-tab" aria-pressed="false">点心图鉴</button></div>
+        <button id="collection-tab" aria-pressed="false">点心图鉴</button><button type="button" class="language-toggle" aria-label="Switch to English">EN</button></div>
       </nav>
       <section id="map-panel" aria-labelledby="map-title">
         <h2 id="map-title">早茶开档</h2>
@@ -71,11 +72,17 @@
         <span class="purse"><i class="coin"></i><b id="cash"></b></span>
         <button id="sound" aria-label="声音"><i class="speaker"></i></button>
         <button id="help" aria-label="玩法">?</button>
-        <button id="pause" aria-label="暂停"><i class="pause-icon"></i></button>
+        <button id="pause" aria-label="暂停"><i class="pause-icon"></i></button><button type="button" class="language-toggle" aria-label="Switch to English">EN</button>
       </div>
     </header>
+    <div class="score-display">
+      <div id="score-track" role="progressbar" aria-valuemin="0">
+        <div class="score-fill"></div><div class="score-dot"></div>
+      </div>
+      <output id="score-total"></output>
+    </div>
     <section id="dishes" aria-label="早茶客单"></section>
-    <div class="side"><div class="side-brand">再来一笼 <i>茶</i></div><strong id="stage-name"></strong><span id="table-num"></span><span id="cleared"></span><progress id="progress" max="100"></progress><span id="clock"></span><span id="combo"></span>
+    <div class="side"><div class="side-brand">再来一笼 <i>茶</i></div><strong id="stage-name"></strong><span id="table-num"></span><span id="clock"></span><span id="combo"></span>
       <div id="comparison" hidden><small>虾饺模型</small>
         <button id="new-dumpling">Blender 版</button><button id="old-dumpling">原版</button>
         <button id="reset-sample">重置同盘</button>
